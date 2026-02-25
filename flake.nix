@@ -20,19 +20,15 @@
 
           nativeBuildInputs = with pkgs; [
             pkg-config
-          ] ++ lib.optionals stdenv.isLinux [
+          ] ++ lib.optionals stdenv.hostPlatform.isLinux [
             wrapGAppsHook
           ];
 
-          buildInputs = with pkgs; lib.optionals stdenv.isLinux [
+          buildInputs = with pkgs; lib.optionals stdenv.hostPlatform.isLinux [
             gtk3
             webkitgtk_4_1
             libxdo
             libGL
-          ] ++ lib.optionals stdenv.isDarwin [
-            darwin.apple_sdk.frameworks.WebKit
-            darwin.apple_sdk.frameworks.AppKit
-            darwin.apple_sdk.frameworks.CoreServices
           ];
 
           meta = with lib; {
